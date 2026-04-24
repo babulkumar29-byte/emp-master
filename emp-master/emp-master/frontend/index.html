@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Master</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>Employee Master</h1>
+    <p class="subtitle">Add and manage employee records</p>
+  </header>
+
+  <main class="container">
+
+    <!-- ── Add Employee Form ──────────────────────────────────────────── -->
+    <section class="card" id="form-section">
+      <h2 class="card-title">Add New Employee</h2>
+
+      <form id="employee-form" novalidate>
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="employee_id">Employee ID <span class="required">*</span></label>
+            <input type="text" id="employee_id" name="employee_id"
+                   placeholder="e.g. EMP001" required />
+          </div>
+
+          <div class="form-group">
+            <label for="full_name">Full Name <span class="required">*</span></label>
+            <input type="text" id="full_name" name="full_name"
+                   placeholder="e.g. Rahul Sharma" required />
+          </div>
+
+          <div class="form-group">
+            <label for="dob">Date of Birth <span class="required">*</span></label>
+            <input type="date" id="dob" name="dob" required />
+          </div>
+
+          <div class="form-group">
+            <label for="doj">Date of Joining <span class="required">*</span></label>
+            <input type="date" id="doj" name="doj" required />
+          </div>
+
+          <div class="form-group">
+            <label for="contact">Contact Number <span class="required">*</span></label>
+            <input type="tel" id="contact" name="contact"
+                   placeholder="e.g. 9876543210"
+                   pattern="[0-9]{10,15}" required />
+          </div>
+
+          <div class="form-group">
+            <label for="bank_name">Bank Name <span class="required">*</span></label>
+            <input type="text" id="bank_name" name="bank_name"
+                   placeholder="e.g. State Bank of India" required />
+          </div>
+
+          <div class="form-group">
+            <label for="account_no">Account Number <span class="required">*</span></label>
+            <input type="text" id="account_no" name="account_no"
+                   placeholder="e.g. 123456789012" required />
+          </div>
+
+          <div class="form-group form-group--full">
+            <label for="address">Address <span class="required">*</span></label>
+            <textarea id="address" name="address" rows="3"
+                      placeholder="Full address including city and PIN" required></textarea>
+          </div>
+
+        </div><!-- /.form-grid -->
+
+        <div id="form-error" class="alert alert--error" hidden></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary" id="submit-btn">
+            Save Employee
+          </button>
+          <button type="reset" class="btn btn--ghost">Clear</button>
+        </div>
+
+      </form>
+    </section>
+    <!-- ── /Add Employee Form ─────────────────────────────────────────── -->
+
+
+    <!-- ── Employee Table ────────────────────────────────────────────── -->
+    <section class="card" id="list-section">
+
+      <div class="list-header">
+        <h2 class="card-title">Employee List</h2>
+
+        <div class="list-controls">
+          <input type="search" id="search-input"
+                 placeholder="Search name or ID…"
+                 aria-label="Search employees" />
+          <button class="btn btn--outline" id="print-btn">🖨 Print</button>
+        </div>
+      </div>
+
+      <div id="table-status" class="table-status">Loading…</div>
+
+      <div class="table-wrapper" id="table-wrapper" hidden>
+        <table id="employee-table">
+          <thead>
+            <tr>
+              <th data-col="employee_id">Emp ID</th>
+              <th data-col="full_name">Full Name</th>
+              <th data-col="dob">Date of Birth</th>
+              <th data-col="doj">Date of Joining</th>
+              <th data-col="contact">Contact</th>
+              <th data-col="bank_name">Bank</th>
+              <th data-col="account_no">Account No.</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody id="employee-tbody"></tbody>
+        </table>
+      </div>
+
+    </section>
+    <!-- ── /Employee Table ───────────────────────────────────────────── -->
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
